@@ -4,39 +4,72 @@
 
   <defs>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#30363d"/>
+      <circle cx="2" cy="2" r="1" fill="#1f6f4a"/>
     </pattern>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#04120c"/>
+      <stop offset="55%" stop-color="#072318"/>
+      <stop offset="100%" stop-color="#0a3524"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#a7f3d0"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="card"><rect width="1200" height="360" rx="20"/></clipPath>
     <style>
       .sans { font-family: 'Segoe UI', Arial, sans-serif; }
-      .mono { font-family: Consolas, 'Courier New', monospace; font-size: 15px; fill: #c9d1d9; }
+      .mono { font-family: Consolas, 'Courier New', monospace; font-size: 15px; fill: #d1fae5; }
       .accent { fill: #34d399; }
-      .dim { fill: #8b949e; }
+      .dim { fill: #7fb59b; }
       .cursor { animation: blink 1.2s steps(1) infinite; }
       @keyframes blink { 50% { opacity: 0; } }
     </style>
   </defs>
 
   <!-- Background -->
-  <rect width="1200" height="360" rx="20" fill="#0d1117"/>
+  <rect width="1200" height="360" rx="20" fill="url(#bg)"/>
   <rect width="1200" height="360" rx="20" fill="url(#dots)" opacity="0.55"/>
-  <rect x="0.5" y="0.5" width="1199" height="359" rx="20" fill="none" stroke="#30363d"/>
+  <rect x="0.5" y="0.5" width="1199" height="359" rx="20" fill="none" stroke="#1f6f4a"/>
+
+  <!-- Glow and circuit lines -->
+  <g clip-path="url(#card)">
+    <circle cx="900" cy="180" r="330" fill="url(#glow)"/>
+    <g fill="none" stroke="#10b981" stroke-opacity="0.45" stroke-width="1.5">
+      <path d="M470 0 V44 L500 74 H590 L620 104 V150 H660"/>
+      <path d="M520 360 V318 L550 288 H610 L630 268 V240 H660"/>
+      <path d="M1140 120 H1170 L1200 90"/>
+      <path d="M1140 250 H1165 L1200 285"/>
+    </g>
+    <g fill="#34d399">
+      <circle cx="590" cy="74" r="3.5"/>
+      <circle cx="660" cy="150" r="3.5"/>
+      <circle cx="550" cy="288" r="3.5"/>
+      <circle cx="660" cy="240" r="3.5"/>
+      <circle cx="1140" cy="120" r="3.5"/>
+      <circle cx="1140" cy="250" r="3.5"/>
+    </g>
+  </g>
 
   <!-- Name and role -->
   <circle cx="68" cy="82" r="5" class="accent"/>
   <text x="84" y="87" class="sans accent" font-size="13" font-weight="700" letter-spacing="2">OPEN TO WORK</text>
-  <text x="60" y="162" class="sans" font-size="56" font-weight="800" fill="#f0f6fc" letter-spacing="-1">Tun Sopheak</text>
-  <text x="62" y="205" class="sans" font-size="25" font-weight="600" fill="#c9d1d9">Backend Developer</text>
-  <rect x="62" y="232" width="56" height="3" rx="1.5" class="accent"/>
+  <text x="60" y="162" class="sans" font-size="56" font-weight="800" fill="#ecfdf5" letter-spacing="-1">Tun Sopheak</text>
+  <text x="62" y="205" class="sans" font-size="25" font-weight="600" fill="#d1fae5">Backend Developer</text>
+  <rect x="62" y="232" width="320" height="3" rx="1.5" fill="url(#line)"/>
   <text x="62" y="272" class="sans accent" font-size="18" font-weight="600">Java  ·  Spring Boot  ·  PostgreSQL</text>
   <text x="62" y="304" class="sans dim" font-size="15">Computer Science student at RUPP · Phnom Penh, Cambodia</text>
 
   <!-- Code window -->
-  <rect x="660" y="50" width="480" height="260" rx="14" fill="#161b22" stroke="#30363d"/>
-  <line x1="660" y1="92" x2="1140" y2="92" stroke="#30363d"/>
-  <circle cx="684" cy="71" r="5" fill="#484f58"/>
-  <circle cx="702" cy="71" r="5" fill="#484f58"/>
+  <rect x="660" y="50" width="480" height="260" rx="14" fill="#06180f" stroke="#10b981" stroke-opacity="0.6"/>
+  <line x1="660" y1="92" x2="1140" y2="92" stroke="#1f6f4a"/>
+  <circle cx="684" cy="71" r="5" fill="#1f6f4a"/>
+  <circle cx="702" cy="71" r="5" fill="#1f6f4a"/>
   <circle cx="720" cy="71" r="5" class="accent"/>
-  <text x="900" y="76" class="mono dim" text-anchor="middle" style="font-size:13px;fill:#8b949e">DeveloperController.java</text>
+  <text x="900" y="76" class="mono dim" text-anchor="middle" style="font-size:13px;fill:#7fb59b">DeveloperController.java</text>
 
   <g xml:space="preserve">
     <text x="686" y="122" class="mono"><tspan class="accent">@RestController</tspan></text>

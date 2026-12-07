@@ -4,10 +4,10 @@
 
 <br>
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-161b22?style=for-the-badge&logo=vercel&logoColor=34d399)](https://tun-sopheak-portfolio.vercel.app/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-161b22?style=for-the-badge)](https://www.linkedin.com/in/tun-sopheak/)
-[![Email](https://img.shields.io/badge/Email-161b22?style=for-the-badge&logo=gmail&logoColor=34d399)](mailto:sopheaktun.tsp@gmail.com)
-[![Telegram](https://img.shields.io/badge/Telegram-161b22?style=for-the-badge&logo=telegram&logoColor=34d399)](https://t.me/TUN_SOPHEAK)
+[![Portfolio](https://img.shields.io/badge/Portfolio-064E3B?style=for-the-badge&logo=vercel&logoColor=6EE7B7)](https://tun-sopheak-portfolio.vercel.app/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-064E3B?style=for-the-badge)](https://www.linkedin.com/in/tun-sopheak/)
+[![Email](https://img.shields.io/badge/Email-064E3B?style=for-the-badge&logo=gmail&logoColor=6EE7B7)](mailto:sopheaktun.tsp@gmail.com)
+[![Telegram](https://img.shields.io/badge/Telegram-064E3B?style=for-the-badge&logo=telegram&logoColor=6EE7B7)](https://t.me/TUN_SOPHEAK)
 
 <br>
 
@@ -15,19 +15,21 @@
 
 ### Core Stack
 
-![Java](https://img.shields.io/badge/Java-161b22?style=for-the-badge&logo=openjdk&logoColor=34d399)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-161b22?style=for-the-badge&logo=springboot&logoColor=34d399)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-161b22?style=for-the-badge&logo=postgresql&logoColor=34d399)
-![Docker](https://img.shields.io/badge/Docker-161b22?style=for-the-badge&logo=docker&logoColor=34d399)
-![Git](https://img.shields.io/badge/Git-161b22?style=for-the-badge&logo=git&logoColor=34d399)
+![Java](https://img.shields.io/badge/Java-064E3B?style=for-the-badge&logo=openjdk&logoColor=6EE7B7)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-064E3B?style=for-the-badge&logo=springboot&logoColor=6EE7B7)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-064E3B?style=for-the-badge&logo=postgresql&logoColor=6EE7B7)
+![Docker](https://img.shields.io/badge/Docker-064E3B?style=for-the-badge&logo=docker&logoColor=6EE7B7)
+![Git](https://img.shields.io/badge/Git-064E3B?style=for-the-badge&logo=git&logoColor=6EE7B7)
 
 ### Also Worked With
 
-![Python](https://img.shields.io/badge/Python-161b22?style=for-the-badge&logo=python&logoColor=34d399)
-![FastAPI](https://img.shields.io/badge/FastAPI-161b22?style=for-the-badge&logo=fastapi&logoColor=34d399)
-![JavaScript](https://img.shields.io/badge/JavaScript-161b22?style=for-the-badge&logo=javascript&logoColor=34d399)
-![TypeScript](https://img.shields.io/badge/TypeScript-161b22?style=for-the-badge&logo=typescript&logoColor=34d399)
-![PHP](https://img.shields.io/badge/PHP-161b22?style=for-the-badge&logo=php&logoColor=34d399)
+![Python](https://img.shields.io/badge/Python-064E3B?style=for-the-badge&logo=python&logoColor=6EE7B7)
+![FastAPI](https://img.shields.io/badge/FastAPI-064E3B?style=for-the-badge&logo=fastapi&logoColor=6EE7B7)
+![JavaScript](https://img.shields.io/badge/JavaScript-064E3B?style=for-the-badge&logo=javascript&logoColor=6EE7B7)
+![TypeScript](https://img.shields.io/badge/TypeScript-064E3B?style=for-the-badge&logo=typescript&logoColor=6EE7B7)
+![PHP](https://img.shields.io/badge/PHP-064E3B?style=for-the-badge&logo=php&logoColor=6EE7B7)
+![React](https://img.shields.io/badge/React-064E3B?style=for-the-badge&logo=react&logoColor=6EE7B7)
+![Flutter](https://img.shields.io/badge/Flutter-064E3B?style=for-the-badge&logo=flutter&logoColor=6EE7B7)
 
 ### Education
 
