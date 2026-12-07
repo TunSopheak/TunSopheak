@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import base64
 import html
 import json
 import math
@@ -19,6 +20,28 @@ USERNAME = os.getenv("GITHUB_USERNAME", "TunSopheak")
 TOKEN = os.getenv("GH_TOKEN") or os.getenv("GITHUB_TOKEN")
 OUTPUT = Path("assets/profile-analytics.svg")
 CAMBODIA_TZ = timezone(timedelta(hours=7))
+
+# Skill name -> languages, dependency files and keywords that prove it
+SKILLS = {
+    "Java": {"languages": ["Java"]},
+    "Spring Boot": {"files": ["pom.xml", "build.gradle", "build.gradle.kts"], "keyword": "spring"},
+    "Python": {"languages": ["Python"]},
+    "FastAPI": {"files": ["requirements.txt", "pyproject.toml"], "keyword": "fastapi"},
+    "SQLAlchemy": {"files": ["requirements.txt", "pyproject.toml"], "keyword": "sqlalchemy"},
+    "PostgreSQL": {
+        "files": ["requirements.txt", "pyproject.toml", "pom.xml", "build.gradle",
+                  "package.json", "docker-compose.yml", "compose.yaml"],
+        "keyword": ["postgres", "psycopg", "asyncpg"],
+    },
+    "Docker": {"files": ["dockerfile", "docker-compose.yml", "compose.yaml"]},
+    "JavaScript": {"languages": ["JavaScript"]},
+    "TypeScript": {"languages": ["TypeScript"]},
+    "Astro": {"languages": ["Astro"]},
+    "Tailwind CSS": {"files": ["package.json"], "keyword": "tailwindcss"},
+    "PHP": {"languages": ["PHP"]},
+    "C / C++": {"languages": ["C", "C++"]},
+}
+SKIP_FOLDERS = ("node_modules/", "vendor/", "venv/", ".venv/", "dist/", "build/")
 
 # Official GitHub language colors
 LANGUAGE_COLORS = {
@@ -120,22 +143,140 @@ def fetch_contributions() -> list[dict[str, Any]]:
     return days
 
 
-def fetch_language_totals() -> dict[str, int]:
+def fetch_repos() -> list[dict[str, Any]]:
     repos = api_json(
-        f"https://api.github.com/users/{USERNAME}/repos?per_page=100&type=owner&sort=updated"
+        f"https://api.github.com/users/{USERNAME}/repos?per_page=100&type=owner&sort=pushed"
     )
+    # The profile repo is skipped so this script does not count itself
+    return [
+        repo for repo in repos
+        if not (repo.get("fork") or repo.get("private") or repo.get("archived"))
+        and repo["name"].lower() != USERNAME.lower()
+        and repo.get("size", 0) > 0
+    ]
+
+
+def fetch_language_totals(repos: list[dict[str, Any]]) -> tuple[dict[str, int], dict[str, set[str]]]:
     totals: dict[str, int] = defaultdict(int)
+    by_repo: dict[str, set[str]] = {}
 
     for repo in repos:
-        if repo.get("fork") or repo.get("private") or repo.get("archived"):
-            continue
-        languages_url = repo.get("languages_url")
-        if not languages_url:
-            continue
-        for language, size in api_json(languages_url).items():
+        result = api_json(repo["languages_url"])
+        by_repo[repo["name"]] = set(result)
+        for language, size in result.items():
             totals[str(language)] += int(size)
 
-    return dict(totals)
+    return dict(totals), by_repo
+
+
+def read_file(url: str) -> str:
+    blob = api_json(url)
+    return base64.b64decode(blob["content"]).decode("utf-8", errors="ignore").lower()
+
+
+def fetch_skills(
+    repos: list[dict[str, Any]], by_repo: dict[str, set[str]]
+) -> list[tuple[str, int, str]]:
+    wanted = {name for rule in SKILLS.values() for name in rule.get("files", [])}
+    found: dict[str, list[str]] = defaultdict(list)
+
+    for repo in repos:
+        name = repo["name"]
+        tree = api_json(
+            f"https://api.github.com/repos/{USERNAME}/{name}/git/trees/"
+            f"{repo['default_branch']}?recursive=1"
+        )
+
+        # Collect dependency files, including ones inside sub folders
+        files: dict[str, list[str]] = defaultdict(list)
+        for item in tree.get("tree", []):
+            path = item["path"]
+            base = path.rsplit("/", 1)[-1].lower()
+            if item["type"] != "blob" or base not in wanted:
+                continue
+            if any(folder in path for folder in SKIP_FOLDERS):
+                continue
+            files[base].append(item["url"])
+
+        cache: dict[str, str] = {}
+        for skill, rule in SKILLS.items():
+            used = bool(by_repo[name] & set(rule.get("languages", [])))
+            keywords = rule.get("keyword", [])
+            if isinstance(keywords, str):
+                keywords = [keywords]
+
+            for filename in rule.get("files", []):
+                for url in files.get(filename, []):
+                    if used:
+                        break
+                    if not keywords:
+                        used = True
+                        continue
+                    if url not in cache:
+                        cache[url] = read_file(url)
+                    used = any(word in cache[url] for word in keywords)
+
+            if used:
+                found[skill].append(repo["pushed_at"])
+
+    # Skills with no proof in any repo are left out
+    rows = [(skill, len(dates), max(dates)[:10]) for skill, dates in found.items()]
+    return sorted(rows, key=lambda row: (row[1], row[2]), reverse=True)
+
+
+def fetch_language_trend(top: list[str]) -> tuple[list[str], dict[str, list[int]]]:
+    """Commits per month, grouped by the main language of each public repo."""
+    today = datetime.now(timezone.utc).date()
+    query = """
+    query($login: String!, $from: DateTime!, $to: DateTime!) {
+      user(login: $login) {
+        contributionsCollection(from: $from, to: $to) {
+          commitContributionsByRepository(maxRepositories: 100) {
+            repository { name isPrivate primaryLanguage { name } }
+            contributions { totalCount }
+          }
+        }
+      }
+    }
+    """
+
+    months: list[str] = []
+    series: dict[str, list[int]] = {language: [] for language in top}
+
+    for month in range(1, today.month + 1):
+        first = date(today.year, month, 1)
+        next_first = date(today.year + month // 12, month % 12 + 1, 1)
+        last = min(next_first - timedelta(days=1), today)
+
+        result = api_json(
+            "https://api.github.com/graphql",
+            method="POST",
+            payload={
+                "query": query,
+                "variables": {
+                    "login": USERNAME,
+                    "from": f"{first.isoformat()}T00:00:00Z",
+                    "to": f"{last.isoformat()}T23:59:59Z",
+                },
+            },
+        )
+        if result.get("errors"):
+            raise RuntimeError(f"GitHub GraphQL error: {result['errors']}")
+
+        counts: dict[str, int] = defaultdict(int)
+        collection = result["data"]["user"]["contributionsCollection"]
+        for row in collection["commitContributionsByRepository"]:
+            repo = row["repository"]
+            if repo["isPrivate"] or repo["name"].lower() == USERNAME.lower():
+                continue
+            if repo["primaryLanguage"]:
+                counts[repo["primaryLanguage"]["name"]] += row["contributions"]["totalCount"]
+
+        months.append(first.strftime("%b"))
+        for language in top:
+            series[language].append(counts[language])
+
+    return months, series
 
 
 def contribution_stats(days: list[dict[str, Any]]) -> tuple[int, int, int, int]:
@@ -195,21 +336,29 @@ def text(x: float, y: float, value: object, css: str, anchor: str = "start") -> 
     )
 
 
-def build_svg(days: list[dict[str, Any]], languages: dict[str, int]) -> str:
+def build_svg(
+    days: list[dict[str, Any]],
+    languages: dict[str, int],
+    trend: tuple[list[str], dict[str, list[int]]],
+    skills: list[tuple[str, int, str]],
+    repo_count: int,
+) -> str:
     total, active_days, longest, current = contribution_stats(days)
     weekly = weekly_series(days)
     top_languages = sorted(languages.items(), key=lambda item: item[1], reverse=True)[:5]
-    language_total = sum(value for _, value in top_languages) or 1
+    # Percent of all code, not only the top 5
+    language_total = sum(languages.values()) or 1
 
     now = datetime.now(CAMBODIA_TZ)
-    refreshed = now.strftime("%d %b %Y · %H:%M")
+    refreshed = now.strftime("Updated %d %b %Y")
     year = now.year
 
-    width, height = 1040, 760
+    width = 1040
+    height = 1130 + len(skills) * 30
 
     # Chart area
     chart_x, chart_y = 72, 278
-    chart_w, chart_h = 896, 210
+    chart_w, chart_h = 896, 190
 
     values = [value for _, value in weekly] or [0]
     rounded_max = max(5, int(math.ceil(max(max(values), 1) / 5.0) * 5))
@@ -238,40 +387,40 @@ def build_svg(days: list[dict[str, Any]], languages: dict[str, int]) -> str:
 
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#09090b"/>
-    <stop offset="100%" stop-color="#0c0c0f"/>
+    <stop offset="0%" stop-color="#06100b"/>
+    <stop offset="100%" stop-color="#0a1710"/>
   </linearGradient>
 
   <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#3b82f6"/>
-    <stop offset="100%" stop-color="#a78bfa"/>
+    <stop offset="0%" stop-color="#10b981"/>
+    <stop offset="100%" stop-color="#a3e635"/>
   </linearGradient>
 
   <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.22"/>
-    <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#10b981" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
   </linearGradient>
 
   <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#3b82f6"/>
-    <stop offset="100%" stop-color="#8b5cf6"/>
+    <stop offset="0%" stop-color="#10b981"/>
+    <stop offset="100%" stop-color="#84cc16"/>
   </linearGradient>
 
   <style>
-    .title {{ font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; font-size: 22px; font-weight: 600; fill: #fafafa; letter-spacing: -0.3px; }}
-    .subtitle {{ font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; font-size: 13px; font-weight: 450; fill: #71717a; }}
-    .metric {{ font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; font-size: 28px; font-weight: 650; fill: #fafafa; letter-spacing: -0.5px; }}
-    .metricLabel {{ font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; font-size: 11px; font-weight: 500; fill: #71717a; letter-spacing: 0.4px; }}
-    .section {{ font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; font-size: 13px; font-weight: 550; fill: #a1a1aa; letter-spacing: 0.2px; }}
-    .axis {{ font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; font-size: 11px; font-weight: 450; fill: #52525b; }}
-    .lang {{ font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; font-size: 13px; font-weight: 500; fill: #e4e4e7; }}
-    .pct {{ font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; font-size: 12px; font-weight: 500; fill: #71717a; }}
-    .footer {{ font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; font-size: 11.5px; font-weight: 450; fill: #52525b; }}
+    .title {{ font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; font-size: 22px; font-weight: 600; fill: #ecfdf5; letter-spacing: -0.3px; }}
+    .subtitle {{ font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; font-size: 13px; font-weight: 450; fill: #7fa893; }}
+    .metric {{ font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; font-size: 28px; font-weight: 650; fill: #ecfdf5; letter-spacing: -0.5px; }}
+    .metricLabel {{ font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; font-size: 11px; font-weight: 500; fill: #7fa893; letter-spacing: 0.4px; }}
+    .section {{ font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; font-size: 13px; font-weight: 550; fill: #86efac; letter-spacing: 0.2px; }}
+    .axis {{ font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; font-size: 11px; font-weight: 450; fill: #5f8573; }}
+    .lang {{ font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; font-size: 13px; font-weight: 500; fill: #d1fae5; }}
+    .pct {{ font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; font-size: 12px; font-weight: 500; fill: #7fa893; }}
+    .footer {{ font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; font-size: 11.5px; font-weight: 450; fill: #5f8573; }}
   </style>
 </defs>
 
 <!-- Background -->
-<rect width="{width}" height="{height}" rx="20" fill="url(#bg)" stroke="#27272a" stroke-width="1"/>
+<rect width="{width}" height="{height}" rx="20" fill="url(#bg)" stroke="#1e3a2b" stroke-width="1"/>
 
 <!-- Header -->
 {text(40, 42, "GitHub Activity", "title")}
@@ -299,7 +448,7 @@ def build_svg(days: list[dict[str, Any]], languages: dict[str, int]) -> str:
         x = start_x + i * (card_w + gap)
 
         parts.append(
-            f'<rect x="{x}" y="100" width="{card_w}" height="92" rx="12" fill="#18181b" stroke="#27272a"/>'
+            f'<rect x="{x}" y="100" width="{card_w}" height="92" rx="12" fill="#0f1f17" stroke="#1e3a2b"/>'
         )
         parts.append(text(x + 20, 148, value, "metric"))
         parts.append(text(x + 20, 172, label, "metricLabel"))
@@ -308,7 +457,7 @@ def build_svg(days: list[dict[str, Any]], languages: dict[str, int]) -> str:
     parts.append(text(40, 230, f"CONTRIBUTION TREND · {year}", "section"))
 
     parts.append(
-        '<rect x="40" y="246" width="960" height="250" rx="14" fill="#18181b" stroke="#27272a"/>'
+        '<rect x="40" y="246" width="960" height="250" rx="14" fill="#0f1f17" stroke="#1e3a2b"/>'
     )
 
     # Horizontal grid
@@ -316,7 +465,7 @@ def build_svg(days: list[dict[str, Any]], languages: dict[str, int]) -> str:
         y = chart_y + chart_h * step / 4
         val = round(rounded_max * (1 - step / 4))
         parts.append(
-            f'<line x1="{chart_x}" y1="{y:.1f}" x2="{chart_x + chart_w}" y2="{y:.1f}" stroke="#27272a" stroke-width="1"/>'
+            f'<line x1="{chart_x}" y1="{y:.1f}" x2="{chart_x + chart_w}" y2="{y:.1f}" stroke="#1e3a2b" stroke-width="1"/>'
         )
         parts.append(text(chart_x - 10, y + 4, val, "axis", "end"))
 
@@ -329,14 +478,14 @@ def build_svg(days: list[dict[str, Any]], languages: dict[str, int]) -> str:
         for i, (x, y) in enumerate(points):
             if i == peak_idx:
                 parts.append(
-                    f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5.5" fill="#3b82f6" opacity="0.2"/>'
+                    f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5.5" fill="#10b981" opacity="0.2"/>'
                 )
                 parts.append(
-                    f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.8" fill="#93c5fd" stroke="#09090b" stroke-width="2"/>'
+                    f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.8" fill="#a7f3d0" stroke="#06100b" stroke-width="2"/>'
                 )
             else:
                 parts.append(
-                    f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.6" fill="#60a5fa" stroke="#09090b" stroke-width="1.5"/>'
+                    f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.6" fill="#34d399" stroke="#06100b" stroke-width="1.5"/>'
                 )
 
     # X labels
@@ -344,7 +493,7 @@ def build_svg(days: list[dict[str, Any]], languages: dict[str, int]) -> str:
         if index % 5 == 0 or index == len(weekly) - 1:
             x = chart_x + chart_w * index / denominator
             parts.append(
-                text(x, chart_y + chart_h + 22, week_date.strftime("%b %d"), "axis", "middle")
+                text(x, chart_y + chart_h + 20, week_date.strftime("%b %d"), "axis", "middle")
             )
 
     # ========== LANGUAGES ==========
@@ -355,22 +504,66 @@ def build_svg(days: list[dict[str, Any]], languages: dict[str, int]) -> str:
         y = start_y + i * 28
         pct = size / language_total * 100
         bar_w = 720 * (pct / 100)
-        color = LANGUAGE_COLORS.get(lang, "#3b82f6")
+        color = LANGUAGE_COLORS.get(lang, "#10b981")
 
         parts.append(f'<circle cx="48" cy="{y + 6}" r="4.5" fill="{color}"/>')
         parts.append(text(62, y + 10, lang, "lang"))
 
         parts.append(
-            f'<rect x="200" y="{y}" width="720" height="10" rx="5" fill="#27272a"/>'
+            f'<rect x="200" y="{y}" width="720" height="10" rx="5" fill="#1e3a2b"/>'
         )
         parts.append(
             f'<rect x="200" y="{y}" width="{max(bar_w, 8):.1f}" height="10" rx="5" fill="{color}"/>'
         )
         parts.append(text(940, y + 10, f"{pct:.1f}%", "pct"))
 
+    # ========== LANGUAGE LINE CHART ==========
+    months, series = trend
+    parts.append(text(40, 726, f"COMMITS PER MONTH BY REPO LANGUAGE · {year}", "section"))
+    parts.append(
+        '<rect x="40" y="742" width="960" height="290" rx="14" fill="#0f1f17" stroke="#1e3a2b"/>'
+    )
+
+    top_value = max((max(row) for row in series.values() if row), default=0)
+    scale = max(4, int(math.ceil(top_value / 4)) * 4)
+    for step in range(5):
+        y = 800 + 190 * step / 4
+        parts.append(f'<line x1="72" y1="{y:.1f}" x2="968" y2="{y:.1f}" stroke="#1e3a2b"/>')
+        parts.append(text(62, y + 4, round(scale * (1 - step / 4)), "axis", "end"))
+
+    step_x = 896 / max(len(months) - 1, 1)
+    for index, month in enumerate(months):
+        parts.append(text(72 + step_x * index, 1012, month, "axis", "middle"))
+
+    for number, (lang, row) in enumerate(series.items()):
+        color = LANGUAGE_COLORS.get(lang, "#34d399")
+        dots = [(72 + step_x * i, 990 - 190 * value / scale) for i, value in enumerate(row)]
+        line = " ".join(f"{x:.1f},{y:.1f}" for x, y in dots)
+        parts.append(f'<polyline points="{line}" fill="none" stroke="{color}" stroke-width="2.5" stroke-linejoin="round"/>')
+        for x, y in dots:
+            parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3" fill="{color}"/>')
+
+        # Legend
+        x = 72 + number * 140
+        parts.append(f'<circle cx="{x}" cy="768" r="4.5" fill="{color}"/>')
+        parts.append(text(x + 12, 772, lang, "lang"))
+
+    # ========== SKILLS ==========
+    parts.append(text(40, 1066, f"SKILLS FOUND IN {repo_count} PUBLIC REPOSITORIES", "section"))
+    most = max((count for _, count, _ in skills), default=1)
+
+    for i, (skill, count, last_used) in enumerate(skills):
+        y = 1086 + i * 30
+        used = date.fromisoformat(last_used).strftime("%b %Y")
+        parts.append(text(40, y + 10, skill, "lang"))
+        parts.append(f'<rect x="200" y="{y}" width="560" height="10" rx="5" fill="#1e3a2b"/>')
+        parts.append(f'<rect x="200" y="{y}" width="{560 * count / most:.1f}" height="10" rx="5" fill="url(#accent)"/>')
+        label = "repo" if count == 1 else "repos"
+        parts.append(text(1000, y + 10, f"{count} {label} · last push {used}", "pct", "end"))
+
     # Footer
     parts.append(
-        text(1000, 732, "Public repositories only · Synced via GitHub Actions", "footer", "end")
+        text(1000, height - 20, "Public repositories only · Synced via GitHub Actions", "footer", "end")
     )
 
     parts.append("</svg>\n")
@@ -380,16 +573,20 @@ def build_svg(days: list[dict[str, Any]], languages: dict[str, int]) -> str:
 def main() -> int:
     try:
         days = fetch_contributions()
-        languages = fetch_language_totals()
+        repos = fetch_repos()
+        languages, by_repo = fetch_language_totals(repos)
+        top = sorted(languages, key=languages.get, reverse=True)[:5]
+        trend = fetch_language_trend(top)
+        skills = fetch_skills(repos, by_repo)
+
         OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-        OUTPUT.write_text(build_svg(days, languages), encoding="utf-8", newline="\n")
+        svg = build_svg(days, languages, trend, skills, len(repos))
+        OUTPUT.write_text(svg, encoding="utf-8", newline="\n")
         print(f"Generated {OUTPUT} for @{USERNAME}.")
         return 0
     except Exception as exc:
-        print(f"WARNING: Analytics were not regenerated: {exc}", file=sys.stderr)
-        if OUTPUT.exists():
-            print(f"Keeping existing {OUTPUT}.")
-            return 0
+        # Fail the workflow so an expired token is noticed
+        print(f"ERROR: Analytics were not regenerated: {exc}", file=sys.stderr)
         return 1
 
 
