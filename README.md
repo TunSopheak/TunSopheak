@@ -18,7 +18,7 @@
 <table>
   <tr>
     <td align="center" width="104">
-      <img src="https://cdn.simpleicons.org/openjdk/10B981" width="44" height="44" alt="Java" /><br>
+      <img src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/java/java-original.svg" width="44" height="44" alt="Java" /><br>
       <sub><b>Java</b></sub>
     </td>
     <td align="center" width="104">
