@@ -43,14 +43,14 @@ SKILLS = {
 }
 SKIP_FOLDERS = ("node_modules/", "vendor/", "venv/", ".venv/", "dist/", "build/")
 
-# Official GitHub language colors
+# Language colors used in the charts
 LANGUAGE_COLORS = {
-    "Python": "#3572A5",
-    "C": "#555555",
-    "C++": "#f34b7d",
+    "Python": "#34d399",
+    "C": "#94a3b8",
+    "C++": "#f472b6",
     "Java": "#b07219",
     "JavaScript": "#f1e05a",
-    "TypeScript": "#3178c6",
+    "TypeScript": "#38bdf8",
     "HTML": "#e34c26",
     "CSS": "#563d7c",
     "Shell": "#89e051",
@@ -61,7 +61,7 @@ LANGUAGE_COLORS = {
     "Swift": "#F05138",
     "Kotlin": "#A97BFF",
     "Dart": "#00B4AB",
-    "Tcl": "#e4cc98",
+    "Tcl": "#fbbf24",
     "Vue": "#41b883",
     "SCSS": "#c6538c",
     "Dockerfile": "#384d54",
@@ -276,6 +276,8 @@ def fetch_language_trend(top: list[str]) -> tuple[list[str], dict[str, list[int]
         for language in top:
             series[language].append(counts[language])
 
+    # Hide languages with no commits this year
+    series = {name: row for name, row in series.items() if any(row)}
     return months, series
 
 
