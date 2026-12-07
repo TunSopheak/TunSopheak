@@ -74,7 +74,7 @@ LANGUAGE_COLORS = {
     "Shell": "#89e051",
     "Go": "#00ADD8",
     "Rust": "#dea584",
-    "PHP": "#4F5D95",
+    "PHP": "#a78bfa",
     "Ruby": "#701516",
     "Swift": "#F05138",
     "Kotlin": "#A97BFF",
@@ -163,28 +163,20 @@ def fetch_contributions() -> list[dict[str, Any]]:
 
 def fetch_repos() -> list[dict[str, Any]]:
     repos = api_json(
-        f"https://api.github.com/users/{USERNAME}/repos?per_page=100&type=owner&sort=pushed"
+        "https://api.github.com/user/repos?per_page=100&affiliation=owner&sort=pushed"
     )
+    # Names of private repos must never be printed or drawn
     # The profile repo is skipped so this script does not count itself
     return [
         repo for repo in repos
-        if not (repo.get("fork") or repo.get("private") or repo.get("archived"))
+        if not (repo.get("fork") or repo.get("archived"))
         and repo["name"].lower() != USERNAME.lower()
         and repo.get("size", 0) > 0
     ]
 
 
-def fetch_language_totals(repos: list[dict[str, Any]]) -> tuple[dict[str, int], dict[str, set[str]]]:
-    totals: dict[str, int] = defaultdict(int)
-    by_repo: dict[str, set[str]] = {}
-
-    for repo in repos:
-        result = api_json(repo["languages_url"])
-        by_repo[repo["name"]] = set(result)
-        for language, size in result.items():
-            totals[str(language)] += int(size)
-
-    return dict(totals), by_repo
+def fetch_repo_languages(repos: list[dict[str, Any]]) -> dict[str, dict[str, int]]:
+    return {repo["name"]: api_json(repo["languages_url"]) for repo in repos}
 
 
 def read_file(url: str) -> str:
@@ -207,15 +199,31 @@ def count_commits(name: str) -> int:
         page += 1
 
 
+def weigh_languages(
+    by_repo: dict[str, dict[str, int]], commits: dict[str, int]
+) -> dict[str, float]:
+    """Split each repo's commits by the share of each language in it."""
+    totals: dict[str, float] = defaultdict(float)
+    for name, sizes in by_repo.items():
+        repo_size = sum(sizes.values())
+        if not repo_size:
+            continue
+        for language, size in sizes.items():
+            totals[language] += commits[name] * size / repo_size
+    return {language: value for language, value in totals.items() if value > 0}
+
+
 def fetch_skills(
-    repos: list[dict[str, Any]], by_repo: dict[str, set[str]]
+    repos: list[dict[str, Any]],
+    by_repo: dict[str, dict[str, int]],
+    commit_counts: dict[str, int],
 ) -> list[tuple[str, int, int, str]]:
     wanted = {name for rule in SKILLS.values() for name in rule.get("files", [])}
     found: dict[str, list[tuple[int, str]]] = defaultdict(list)
 
     for repo in repos:
         name = repo["name"]
-        commits = count_commits(name)
+        commits = commit_counts[name]
         # Only repos I worked on recently count as current skills
         if commits == 0:
             continue
@@ -237,7 +245,7 @@ def fetch_skills(
 
         cache: dict[str, str] = {}
         for skill, rule in SKILLS.items():
-            used = bool(by_repo[name] & set(rule.get("languages", [])))
+            used = bool(set(by_repo[name]) & set(rule.get("languages", [])))
             keywords = rule.get("keyword", [])
             if isinstance(keywords, str):
                 keywords = [keywords]
@@ -265,7 +273,7 @@ def fetch_skills(
 
 
 def fetch_language_trend(top: list[str]) -> tuple[list[str], dict[str, list[int]]]:
-    """Commits per month, grouped by the main language of each public repo."""
+    """Commits per month, grouped by the main language of each repo."""
     today = datetime.now(timezone.utc).date()
     query = """
     query($login: String!, $from: DateTime!, $to: DateTime!) {
@@ -307,7 +315,7 @@ def fetch_language_trend(top: list[str]) -> tuple[list[str], dict[str, list[int]
         collection = result["data"]["user"]["contributionsCollection"]
         for row in collection["commitContributionsByRepository"]:
             repo = row["repository"]
-            if repo["isPrivate"] or repo["name"].lower() == USERNAME.lower():
+            if repo["name"].lower() == USERNAME.lower():
                 continue
             if repo["primaryLanguage"]:
                 counts[repo["primaryLanguage"]["name"]] += row["contributions"]["totalCount"]
@@ -384,11 +392,12 @@ def build_svg(
     trend: tuple[list[str], dict[str, list[int]]],
     skills: list[tuple[str, int, int, str]],
     repo_count: int,
+    scope: str,
 ) -> str:
     total, active_days, longest, current = contribution_stats(days)
     weekly = weekly_series(days)
     top_languages = sorted(languages.items(), key=lambda item: item[1], reverse=True)[:5]
-    # Percent of all code, not only the top 5
+    # Percent of all weighted commits, not only the top 5
     language_total = sum(languages.values()) or 1
 
     now = datetime.now(CAMBODIA_TZ)
@@ -539,7 +548,7 @@ def build_svg(
             )
 
     # ========== LANGUAGES ==========
-    parts.append(text(40, 530, "TOP LANGUAGES", "section"))
+    parts.append(text(40, 530, "TOP LANGUAGES · ESTIMATED FROM COMMITS, LAST 12 MONTHS", "section"))
 
     start_y = 552
     for i, (lang, size) in enumerate(top_languages):
@@ -591,7 +600,7 @@ def build_svg(
         parts.append(text(x + 12, 772, lang, "lang"))
 
     # ========== SKILLS ==========
-    parts.append(text(40, 1066, f"SKILLS BY COMMITS · LAST 12 MONTHS · {repo_count} PUBLIC REPOS", "section"))
+    parts.append(text(40, 1066, f"SKILLS BY COMMITS · LAST 12 MONTHS · {repo_count} {scope} REPOS", "section"))
     most = max((row[1] for row in skills), default=1)
 
     for i, (skill, commits, count, last_used) in enumerate(skills):
@@ -605,7 +614,7 @@ def build_svg(
 
     # Footer
     parts.append(
-        text(1000, height - 20, "Public repositories only · Synced via GitHub Actions", "footer", "end")
+        text(1000, height - 20, "Totals only, no repository names · Synced via GitHub Actions", "footer", "end")
     )
 
     parts.append("</svg>\n")
@@ -616,13 +625,16 @@ def main() -> int:
     try:
         days = fetch_contributions()
         repos = fetch_repos()
-        languages, by_repo = fetch_language_totals(repos)
+        by_repo = fetch_repo_languages(repos)
+        commits = {repo["name"]: count_commits(repo["name"]) for repo in repos}
+        languages = weigh_languages(by_repo, commits)
         top = sorted(languages, key=languages.get, reverse=True)[:5]
         trend = fetch_language_trend(top)
-        skills = fetch_skills(repos, by_repo)
+        skills = fetch_skills(repos, by_repo, commits)
+        scope = "PUBLIC + PRIVATE" if any(repo["private"] for repo in repos) else "PUBLIC"
 
         OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-        svg = build_svg(days, languages, trend, skills, len(repos))
+        svg = build_svg(days, languages, trend, skills, len(repos), scope)
         OUTPUT.write_text(svg, encoding="utf-8", newline="\n")
         print(f"Generated {OUTPUT} for @{USERNAME}.")
         return 0
