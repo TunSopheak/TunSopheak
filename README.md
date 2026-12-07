@@ -4,10 +4,10 @@
 
 <br>
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-064E3B?style=for-the-badge&logo=vercel&logoColor=6EE7B7)](https://tun-sopheak-portfolio.vercel.app/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-064E3B?style=for-the-badge)](https://www.linkedin.com/in/tun-sopheak/)
-[![Email](https://img.shields.io/badge/Email-064E3B?style=for-the-badge&logo=gmail&logoColor=6EE7B7)](mailto:sopheaktun.tsp@gmail.com)
-[![Telegram](https://img.shields.io/badge/Telegram-064E3B?style=for-the-badge&logo=telegram&logoColor=6EE7B7)](https://t.me/TUN_SOPHEAK)
+[![Portfolio](https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://tun-sopheak-portfolio.vercel.app/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0076B2?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjMDA3NmIyIiBkPSJNMTE2IDNIMTJhOC45MSA4LjkxIDAgMDAtOSA4Ljh2MTA0LjQyYTguOTEgOC45MSAwIDAwOSA4Ljc4aDEwNGE4LjkzIDguOTMgMCAwMDktOC44MVYxMS43N0E4LjkzIDguOTMgMCAwMDExNiAzeiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0yMS4wNiA0OC43M2gxOC4xMVYxMDdIMjEuMDZ6bTkuMDYtMjlhMTAuNSAxMC41IDAgMTEtMTAuNSAxMC40OSAxMC41IDEwLjUgMCAwMTEwLjUtMTAuNDlNNTAuNTMgNDguNzNoMTcuMzZ2OGguMjRjMi40Mi00LjU4IDguMzItOS40MSAxNy4xMy05LjQxQzEwMy42IDQ3LjI4IDEwNyA1OS4zNSAxMDcgNzV2MzJIODguODlWNzguNjVjMC02Ljc1LS4xMi0xNS40NC05LjQxLTE1LjQ0cy0xMC44NyA3LjM2LTEwLjg3IDE1VjEwN0g1MC41M3oiLz48L3N2Zz4%3D)](https://www.linkedin.com/in/tun-sopheak/)
+[![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:sopheaktun.tsp@gmail.com)
+[![Telegram](https://img.shields.io/badge/Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/TUN_SOPHEAK)
 
 <br>
 
@@ -22,19 +22,19 @@
       <sub><b>Java</b></sub>
     </td>
     <td align="center" width="104">
-      <img src="https://cdn.simpleicons.org/springboot/10B981" width="44" height="44" alt="Spring Boot" /><br>
+      <img src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/spring/spring-original.svg" width="44" height="44" alt="Spring Boot" /><br>
       <sub><b>Spring Boot</b></sub>
     </td>
     <td align="center" width="104">
-      <img src="https://cdn.simpleicons.org/postgresql/10B981" width="44" height="44" alt="PostgreSQL" /><br>
+      <img src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/postgresql/postgresql-original.svg" width="44" height="44" alt="PostgreSQL" /><br>
       <sub><b>PostgreSQL</b></sub>
     </td>
     <td align="center" width="104">
-      <img src="https://cdn.simpleicons.org/docker/10B981" width="44" height="44" alt="Docker" /><br>
+      <img src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/docker/docker-original.svg" width="44" height="44" alt="Docker" /><br>
       <sub><b>Docker</b></sub>
     </td>
     <td align="center" width="104">
-      <img src="https://cdn.simpleicons.org/git/10B981" width="44" height="44" alt="Git" /><br>
+      <img src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/git/git-original.svg" width="44" height="44" alt="Git" /><br>
       <sub><b>Git</b></sub>
     </td>
   </tr>
@@ -45,31 +45,31 @@
 <table>
   <tr>
     <td align="center" width="104">
-      <img src="https://cdn.simpleicons.org/python/10B981" width="44" height="44" alt="Python" /><br>
+      <img src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/python/python-original.svg" width="44" height="44" alt="Python" /><br>
       <sub><b>Python</b></sub>
     </td>
     <td align="center" width="104">
-      <img src="https://cdn.simpleicons.org/fastapi/10B981" width="44" height="44" alt="FastAPI" /><br>
+      <img src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/fastapi/fastapi-original.svg" width="44" height="44" alt="FastAPI" /><br>
       <sub><b>FastAPI</b></sub>
     </td>
     <td align="center" width="104">
-      <img src="https://cdn.simpleicons.org/javascript/10B981" width="44" height="44" alt="JavaScript" /><br>
+      <img src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/javascript/javascript-original.svg" width="44" height="44" alt="JavaScript" /><br>
       <sub><b>JavaScript</b></sub>
     </td>
     <td align="center" width="104">
-      <img src="https://cdn.simpleicons.org/typescript/10B981" width="44" height="44" alt="TypeScript" /><br>
+      <img src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/typescript/typescript-original.svg" width="44" height="44" alt="TypeScript" /><br>
       <sub><b>TypeScript</b></sub>
     </td>
     <td align="center" width="104">
-      <img src="https://cdn.simpleicons.org/php/10B981" width="44" height="44" alt="PHP" /><br>
+      <img src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/php/php-original.svg" width="44" height="44" alt="PHP" /><br>
       <sub><b>PHP</b></sub>
     </td>
     <td align="center" width="104">
-      <img src="https://cdn.simpleicons.org/react/10B981" width="44" height="44" alt="React" /><br>
+      <img src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/react/react-original.svg" width="44" height="44" alt="React" /><br>
       <sub><b>React</b></sub>
     </td>
     <td align="center" width="104">
-      <img src="https://cdn.simpleicons.org/flutter/10B981" width="44" height="44" alt="Flutter" /><br>
+      <img src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/flutter/flutter-original.svg" width="44" height="44" alt="Flutter" /><br>
       <sub><b>Flutter</b></sub>
     </td>
   </tr>
