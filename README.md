@@ -6,11 +6,11 @@
 
 <div align="center">
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://tun-sopheak-portfolio.vercel.app/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/tun-sopheak/)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/TunSopheak)
-[![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:sopheaktun.tsp@gmail.com)
-[![Telegram](https://img.shields.io/badge/Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/TUN_SOPHEAK)
+[![Portfolio](https://img.shields.io/badge/Portfolio-064E3B?style=for-the-badge&logo=vercel&logoColor=white)](https://tun-sopheak-portfolio.vercel.app/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-065F46?style=for-the-badge)](https://www.linkedin.com/in/tun-sopheak/)
+[![GitHub](https://img.shields.io/badge/GitHub-047857?style=for-the-badge&logo=github&logoColor=white)](https://github.com/TunSopheak)
+[![Email](https://img.shields.io/badge/Email-059669?style=for-the-badge&logo=gmail&logoColor=white)](mailto:sopheaktun.tsp@gmail.com)
+[![Telegram](https://img.shields.io/badge/Telegram-10B981?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/TUN_SOPHEAK)
 
 </div>
 
