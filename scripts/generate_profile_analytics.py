@@ -39,6 +39,24 @@ SKILLS = {
     "Astro": {"languages": ["Astro"]},
     "Tailwind CSS": {"files": ["package.json"], "keyword": "tailwindcss"},
     "PHP": {"languages": ["PHP"]},
+    "React": {"files": ["package.json"], "keyword": '"react"'},
+    "Next.js": {"files": ["package.json"], "keyword": '"next"'},
+    "Vue": {"files": ["package.json"], "keyword": '"vue"'},
+    "Express": {"files": ["package.json"], "keyword": '"express"'},
+    "Django": {"files": ["requirements.txt", "pyproject.toml"], "keyword": "django"},
+    "Flask": {"files": ["requirements.txt", "pyproject.toml"], "keyword": "flask"},
+    "OpenCV": {"files": ["requirements.txt", "pyproject.toml"], "keyword": "opencv"},
+    "Laravel": {"files": ["composer.json"], "keyword": "laravel/framework"},
+    "CakePHP": {"files": ["composer.json"], "keyword": "cakephp/cakephp"},
+    "Flutter": {"files": ["pubspec.yaml"], "keyword": "flutter"},
+    "Dart": {"languages": ["Dart"]},
+    "Kotlin": {"languages": ["Kotlin"]},
+    "MySQL": {
+        "files": ["requirements.txt", "pom.xml", "build.gradle", "package.json",
+                  "docker-compose.yml", "compose.yaml"],
+        "keyword": "mysql",
+    },
+    "MongoDB": {"files": ["requirements.txt", "package.json", "pom.xml"], "keyword": "mongo"},
     "C / C++": {"languages": ["C", "C++"]},
 }
 SKIP_FOLDERS = ("node_modules/", "vendor/", "venv/", ".venv/", "dist/", "build/")
@@ -174,14 +192,33 @@ def read_file(url: str) -> str:
     return base64.b64decode(blob["content"]).decode("utf-8", errors="ignore").lower()
 
 
+def count_commits(name: str) -> int:
+    """My own commits in one repo during the last 12 months."""
+    since = (datetime.now(timezone.utc) - timedelta(days=365)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    total, page = 0, 1
+    while True:
+        rows = api_json(
+            f"https://api.github.com/repos/{USERNAME}/{name}/commits"
+            f"?author={USERNAME}&since={since}&per_page=100&page={page}"
+        )
+        total += len(rows)
+        if len(rows) < 100:
+            return total
+        page += 1
+
+
 def fetch_skills(
     repos: list[dict[str, Any]], by_repo: dict[str, set[str]]
-) -> list[tuple[str, int, str]]:
+) -> list[tuple[str, int, int, str]]:
     wanted = {name for rule in SKILLS.values() for name in rule.get("files", [])}
-    found: dict[str, list[str]] = defaultdict(list)
+    found: dict[str, list[tuple[int, str]]] = defaultdict(list)
 
     for repo in repos:
         name = repo["name"]
+        commits = count_commits(name)
+        # Only repos I worked on recently count as current skills
+        if commits == 0:
+            continue
         tree = api_json(
             f"https://api.github.com/repos/{USERNAME}/{name}/git/trees/"
             f"{repo['default_branch']}?recursive=1"
@@ -217,10 +254,13 @@ def fetch_skills(
                     used = any(word in cache[url] for word in keywords)
 
             if used:
-                found[skill].append(repo["pushed_at"])
+                found[skill].append((commits, repo["pushed_at"]))
 
-    # Skills with no proof in any repo are left out
-    rows = [(skill, len(dates), max(dates)[:10]) for skill, dates in found.items()]
+    # Most committed skills come first
+    rows = [
+        (skill, sum(c for c, _ in used), len(used), max(d for _, d in used)[:10])
+        for skill, used in found.items()
+    ]
     return sorted(rows, key=lambda row: (row[1], row[2]), reverse=True)
 
 
@@ -342,7 +382,7 @@ def build_svg(
     days: list[dict[str, Any]],
     languages: dict[str, int],
     trend: tuple[list[str], dict[str, list[int]]],
-    skills: list[tuple[str, int, str]],
+    skills: list[tuple[str, int, int, str]],
     repo_count: int,
 ) -> str:
     total, active_days, longest, current = contribution_stats(days)
@@ -551,17 +591,17 @@ def build_svg(
         parts.append(text(x + 12, 772, lang, "lang"))
 
     # ========== SKILLS ==========
-    parts.append(text(40, 1066, f"SKILLS FOUND IN {repo_count} PUBLIC REPOSITORIES", "section"))
-    most = max((count for _, count, _ in skills), default=1)
+    parts.append(text(40, 1066, f"SKILLS BY COMMITS · LAST 12 MONTHS · {repo_count} PUBLIC REPOS", "section"))
+    most = max((row[1] for row in skills), default=1)
 
-    for i, (skill, count, last_used) in enumerate(skills):
+    for i, (skill, commits, count, last_used) in enumerate(skills):
         y = 1086 + i * 30
         used = date.fromisoformat(last_used).strftime("%b %Y")
         parts.append(text(40, y + 10, skill, "lang"))
         parts.append(f'<rect x="200" y="{y}" width="560" height="10" rx="5" fill="#1e3a2b"/>')
-        parts.append(f'<rect x="200" y="{y}" width="{560 * count / most:.1f}" height="10" rx="5" fill="url(#accent)"/>')
+        parts.append(f'<rect x="200" y="{y}" width="{max(560 * commits / most, 8):.1f}" height="10" rx="5" fill="url(#accent)"/>')
         label = "repo" if count == 1 else "repos"
-        parts.append(text(1000, y + 10, f"{count} {label} · last push {used}", "pct", "end"))
+        parts.append(text(1000, y + 10, f"{commits} commits · {count} {label} · {used}", "pct", "end"))
 
     # Footer
     parts.append(
