@@ -1,196 +1,52 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
-  <title id="title">Tun Sopheak — Backend Developer &amp; CS Student</title>
-  <desc id="desc">Modern profile banner highlighting backend development focus with Java, Spring Boot, and Python.</desc>
-  
+  <title id="title">Tun Sopheak — Java and Spring Boot Backend Developer</title>
+  <desc id="desc">Computer Science student at RUPP, focusing on Java and Spring Boot backend development.</desc>
+
   <defs>
-    <!-- Background Gradient -->
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#06100b"/>
-      <stop offset="55%" stop-color="#0a1f16"/>
-      <stop offset="100%" stop-color="#0f2a1c"/>
-    </linearGradient>
-    
-    <!-- Accent Gradient -->
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#059669"/>
-      <stop offset="50%" stop-color="#34d399"/>
-      <stop offset="100%" stop-color="#a3e635"/>
-    </linearGradient>
-    
-    <!-- Glow Effects -->
-    <radialGradient id="glow1">
-      <stop offset="0%" stop-color="#059669" stop-opacity=".35"/>
-      <stop offset="100%" stop-color="#059669" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glow2">
-      <stop offset="0%" stop-color="#a3e635" stop-opacity=".3"/>
-      <stop offset="100%" stop-color="#a3e635" stop-opacity="0"/>
-    </radialGradient>
-    
-    <filter id="soft">
-      <feGaussianBlur stdDeviation="24"/>
-    </filter>
-    
-    <!-- Grid Pattern -->
-    <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse">
-      <path d="M34 0H0V34" fill="none" stroke="#8b949e" stroke-opacity=".06"/>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#30363d"/>
     </pattern>
     <style>
-      .name { font-family: 'Segoe UI', Arial, sans-serif; font-size: 52px; font-weight: 800; fill: #f0f6fc; letter-spacing: -1px; }
-      .role { font-family: 'Segoe UI', Arial, sans-serif; font-size: 24px; font-weight: 650; fill: #d1fae5; }
-      .focus { font-family: 'Segoe UI', Arial, sans-serif; font-size: 17px; font-weight: 600; fill: #34d399; }
-      .quote { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 500; fill: #9fc7b3; }
-      
-      .badge-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #3fb950; letter-spacing: 0.8px; }
-      .chip-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 650; fill: #d1fae5; }
-      
-      .term-header { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 600; fill: #8b949e; }
-      .term-key { font-family: Consolas, 'Courier New', monospace; font-size: 14.5px; font-weight: 600; fill: #a3e635; }
-      .term-string { font-family: Consolas, 'Courier New', monospace; font-size: 14.5px; font-weight: 600; fill: #c3e88d; }
-      .term-var { font-family: Consolas, 'Courier New', monospace; font-size: 14.5px; font-weight: 600; fill: #6ee7b7; }
-      .term-comment { font-family: Consolas, 'Courier New', monospace; font-size: 14.5px; font-weight: 600; fill: #676e79; }
-      .term-dim { font-family: Consolas, 'Courier New', monospace; font-size: 14.5px; font-weight: 600; fill: #7fa893; }
-      .term-punct { font-family: Consolas, 'Courier New', monospace; font-size: 14.5px; font-weight: 600; fill: #abb2bf; }
+      .sans { font-family: 'Segoe UI', Arial, sans-serif; }
+      .mono { font-family: Consolas, 'Courier New', monospace; font-size: 15px; fill: #c9d1d9; }
+      .accent { fill: #34d399; }
+      .dim { fill: #8b949e; }
+      .cursor { animation: blink 1.2s steps(1) infinite; }
+      @keyframes blink { 50% { opacity: 0; } }
     </style>
   </defs>
 
-  <!-- Base Background -->
-  <rect width="1200" height="360" rx="28" fill="url(#bg)"/>
-  <rect width="1200" height="360" rx="28" fill="url(#grid)"/>
+  <!-- Background -->
+  <rect width="1200" height="360" rx="20" fill="#0d1117"/>
+  <rect width="1200" height="360" rx="20" fill="url(#dots)" opacity="0.55"/>
+  <rect x="0.5" y="0.5" width="1199" height="359" rx="20" fill="none" stroke="#30363d"/>
 
-  <!-- Animated Glows -->
-  <circle cx="160" cy="40" r="240" fill="url(#glow1)" filter="url(#soft)">
-    <animate attributeName="cx" values="120;200;120" dur="10s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="1050" cy="340" r="260" fill="url(#glow2)" filter="url(#soft)">
-    <animate attributeName="cy" values="340;260;340" dur="12s" repeatCount="indefinite"/>
-  </circle>
+  <!-- Name and role -->
+  <circle cx="68" cy="82" r="5" class="accent"/>
+  <text x="84" y="87" class="sans accent" font-size="13" font-weight="700" letter-spacing="2">OPEN TO WORK</text>
+  <text x="60" y="162" class="sans" font-size="56" font-weight="800" fill="#f0f6fc" letter-spacing="-1">Tun Sopheak</text>
+  <text x="62" y="205" class="sans" font-size="25" font-weight="600" fill="#c9d1d9">Backend Developer</text>
+  <rect x="62" y="232" width="56" height="3" rx="1.5" class="accent"/>
+  <text x="62" y="272" class="sans accent" font-size="18" font-weight="600">Java  ·  Spring Boot  ·  PostgreSQL</text>
+  <text x="62" y="304" class="sans dim" font-size="15">Computer Science student at RUPP · Phnom Penh, Cambodia</text>
 
-  <!-- ========================================== -->
-  <!-- LEFT COLUMN: PROFILE INFO                 -->
-  <!-- ========================================== -->
-  <g transform="translate(60 60)">
-    
-    <!-- Open to Work Badge -->
-    <g transform="translate(0 0)">
-      <rect width="220" height="30" rx="15" fill="#1a2a1a" stroke="#3fb950" stroke-width="1.5"/>
-      <circle cx="18" cy="15" r="5" fill="#3fb950">
-        <animate attributeName="opacity" values="1;0.2;1" dur="1.8s" repeatCount="indefinite"/>
-      </circle>
-      <text x="32" y="20" class="badge-text">OPEN TO WORK</text>
-    </g>
+  <!-- Code window -->
+  <rect x="660" y="50" width="480" height="260" rx="14" fill="#161b22" stroke="#30363d"/>
+  <line x1="660" y1="92" x2="1140" y2="92" stroke="#30363d"/>
+  <circle cx="684" cy="71" r="5" fill="#484f58"/>
+  <circle cx="702" cy="71" r="5" fill="#484f58"/>
+  <circle cx="720" cy="71" r="5" class="accent"/>
+  <text x="900" y="76" class="mono dim" text-anchor="middle" style="font-size:13px;fill:#8b949e">DeveloperController.java</text>
 
-    <!-- Name -->
-    <text x="0" y="90" class="name">Tun Sopheak</text>
-    
-    <!-- Role -->
-    <text x="0" y="132" class="role">Backend Developer &amp; CS Student</text>
-    
-    <!-- Divider Line -->
-    <rect x="0" y="154" width="520" height="3" rx="1.5" fill="url(#accent)"/>
-
-    <!-- Tagline -->
-    <text x="0" y="192" class="focus">Java · Spring Boot · Python · PostgreSQL</text>
-    <text x="0" y="226" class="quote">Building scalable backend systems with clean code and modern tools.</text>
-
-    <!-- Chips -->
-    <g transform="translate(0 258)">
-      <rect width="88" height="34" rx="17" fill="#0f2419" stroke="#245c42"/>
-      <text x="44" y="22" text-anchor="middle" class="chip-text">RUPP</text>
-      
-      <rect x="100" width="112" height="34" rx="17" fill="#0f2419" stroke="#245c42"/>
-      <text x="156" y="22" text-anchor="middle" class="chip-text">Cambodia</text>
-      
-      <rect x="224" width="178" height="34" rx="17" fill="#0f2419" stroke="#245c42"/>
-      <text x="313" y="22" text-anchor="middle" class="chip-text">Backend · API · DB</text>
-    </g>
+  <g xml:space="preserve">
+    <text x="686" y="122" class="mono"><tspan class="accent">@RestController</tspan></text>
+    <text x="686" y="146" class="mono"><tspan class="dim">public class</tspan> DeveloperController {</text>
+    <text x="710" y="176" class="mono"><tspan class="accent">@GetMapping</tspan>("/me")</text>
+    <text x="710" y="200" class="mono"><tspan class="dim">public</tspan> Developer me() {</text>
+    <text x="734" y="224" class="mono"><tspan class="dim">return new</tspan> Developer(</text>
+    <text x="758" y="248" class="mono">"Sopheak", "Spring Boot");</text>
+    <text x="710" y="270" class="mono">}</text>
+    <text x="686" y="292" class="mono">}</text>
   </g>
-
-  <!-- ========================================== -->
-  <!-- RIGHT COLUMN: TERMINAL WINDOW (IMPROVED)  -->
-  <!-- ========================================== -->
-  <g transform="translate(720 48)">
-    
-    <!-- Window body -->
-    <rect width="420" height="264" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
-    
-    <!-- Header bar (full width, rounded top) -->
-    <path d="M0 14 Q0 0 14 0 H406 Q420 0 420 14 V42 H0 Z" fill="#161b22"/>
-    
-    <!-- Subtle header bottom border -->
-    <rect x="0" y="41" width="420" height="1" fill="#30363d"/>
-    
-    <!-- Traffic lights -->
-    <circle cx="22" cy="21" r="6" fill="#ff5f57"/>
-    <circle cx="44" cy="21" r="6" fill="#febc2e"/>
-    <circle cx="66" cy="21" r="6" fill="#28c840"/>
-    
-    <!-- Filename -->
-    <text x="210" y="26" text-anchor="middle" class="term-header">backend.ts</text>
-    
-    <!-- Code content -->
-    <!-- Line 1 -->
-    <text x="22" y="78" class="term-key">import</text>
-    <text x="78" y="78" class="term-punct">{</text>
-    <text x="90" y="78" class="term-var">Java</text>
-    <text x="128" y="78" class="term-punct">,</text>
-    <text x="138" y="78" class="term-var">SpringBoot</text>
-    <text x="228" y="78" class="term-punct">}</text>
-    <text x="242" y="78" class="term-key">from</text>
-    <text x="282" y="78" class="term-string">'@core'</text>
-    <text x="348" y="78" class="term-punct">;</text>
-    
-    <!-- Line 2 -->
-    <text x="22" y="112" class="term-key">const</text>
-    <text x="70" y="112" class="term-var"> focus</text>
-    <text x="118" y="112" class="term-punct"> = [</text>
-    <text x="148" y="112" class="term-string">"APIs"</text>
-    <text x="192" y="112" class="term-punct">,</text>
-    <text x="204" y="112" class="term-string">"Databases"</text>
-    <text x="292" y="112" class="term-punct">,</text>
-    <text x="304" y="112" class="term-string">"Scale"</text>
-    <text x="360" y="112" class="term-punct">];</text>
-    
-    <!-- Line 3 -->
-    <text x="22" y="146" class="term-key">const</text>
-    <text x="70" y="146" class="term-var"> direction</text>
-    <text x="152" y="146" class="term-punct"> =</text>
-    <text x="170" y="146" class="term-string">"Software Engineering"</text>
-    <text x="360" y="146" class="term-punct">;</text>
-    
-    <!-- Line 4 (empty / spacer) -->
-    
-    <!-- Line 5 - comment -->
-    <text x="22" y="192" class="term-comment">// build · learn · improve · repeat</text>
-    
-    <!-- Animated progress / loading bar -->
-    <rect x="22" y="218" width="140" height="4" rx="2" fill="#21262d"/>
-    <rect x="22" y="218" width="90" height="4" rx="2" fill="url(#accent)">
-      <animate attributeName="width" values="40;280;90" dur="4.8s" repeatCount="indefinite"/>
-    </rect>
-    
-    <!-- Subtle cursor blink -->
-    <rect x="22" y="236" width="8" height="16" rx="1" fill="#34d399">
-      <animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/>
-    </rect>
-  </g>
-
-  <!-- Floating Particles -->
-  <g fill="#34d399" opacity=".5">
-    <circle cx="680" cy="45" r="3">
-      <animate attributeName="cy" values="45;65;45" dur="4.5s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="1180" cy="85" r="3.5">
-      <animate attributeName="cy" values="85;65;85" dur="5.5s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="720" cy="320" r="3">
-      <animate attributeName="cx" values="720;740;720" dur="5s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="30" cy="320" r="2.5">
-      <animate attributeName="cy" values="320;305;320" dur="4s" repeatCount="indefinite"/>
-    </circle>
-  </g>
-
-  <!-- Border Frame -->
-  <rect x="1" y="1" width="1198" height="358" rx="27" fill="none" stroke="#245c42" stroke-width="1.5"/>
+  <rect x="726" y="257" width="8" height="15" class="accent cursor"/>
 </svg>

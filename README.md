@@ -1,33 +1,37 @@
 <div align="center">
-  <img src="./assets/profile-hero.svg" width="100%" alt="Tun Sopheak — Computer Science Student and Software Developer" />
-</div>
 
----
+<img src="./assets/profile-hero.svg" width="100%" alt="Tun Sopheak — Java and Spring Boot Backend Developer" />
 
-<div align="center">
+<br>
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-064E3B?style=for-the-badge&logo=vercel&logoColor=white)](https://tun-sopheak-portfolio.vercel.app/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-065F46?style=for-the-badge)](https://www.linkedin.com/in/tun-sopheak/)
-[![GitHub](https://img.shields.io/badge/GitHub-047857?style=for-the-badge&logo=github&logoColor=white)](https://github.com/TunSopheak)
-[![Email](https://img.shields.io/badge/Email-059669?style=for-the-badge&logo=gmail&logoColor=white)](mailto:sopheaktun.tsp@gmail.com)
-[![Telegram](https://img.shields.io/badge/Telegram-10B981?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/TUN_SOPHEAK)
+[![Portfolio](https://img.shields.io/badge/Portfolio-161b22?style=for-the-badge&logo=vercel&logoColor=34d399)](https://tun-sopheak-portfolio.vercel.app/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-161b22?style=for-the-badge)](https://www.linkedin.com/in/tun-sopheak/)
+[![Email](https://img.shields.io/badge/Email-161b22?style=for-the-badge&logo=gmail&logoColor=34d399)](mailto:sopheaktun.tsp@gmail.com)
+[![Telegram](https://img.shields.io/badge/Telegram-161b22?style=for-the-badge&logo=telegram&logoColor=34d399)](https://t.me/TUN_SOPHEAK)
 
-</div>
+<br>
 
----
+**Currently focusing on backend development with Java and Spring Boot**
 
-<div align="center">
+### Core Stack
 
-**CS Student at RUPP · Backend Developer · Open to work**
+![Java](https://img.shields.io/badge/Java-161b22?style=for-the-badge&logo=openjdk&logoColor=34d399)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-161b22?style=for-the-badge&logo=springboot&logoColor=34d399)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-161b22?style=for-the-badge&logo=postgresql&logoColor=34d399)
+![Docker](https://img.shields.io/badge/Docker-161b22?style=for-the-badge&logo=docker&logoColor=34d399)
+![Git](https://img.shields.io/badge/Git-161b22?style=for-the-badge&logo=git&logoColor=34d399)
 
-## Tech Stack
+### Also Worked With
 
-<img src="https://skillicons.dev/icons?i=python,fastapi,java,spring,php,js,ts&theme=dark" alt="Languages and backend" />
+![Python](https://img.shields.io/badge/Python-161b22?style=for-the-badge&logo=python&logoColor=34d399)
+![FastAPI](https://img.shields.io/badge/FastAPI-161b22?style=for-the-badge&logo=fastapi&logoColor=34d399)
+![JavaScript](https://img.shields.io/badge/JavaScript-161b22?style=for-the-badge&logo=javascript&logoColor=34d399)
+![TypeScript](https://img.shields.io/badge/TypeScript-161b22?style=for-the-badge&logo=typescript&logoColor=34d399)
+![PHP](https://img.shields.io/badge/PHP-161b22?style=for-the-badge&logo=php&logoColor=34d399)
 
-<img src="https://skillicons.dev/icons?i=react,tailwind,astro,flutter,postgres,docker,git&theme=dark" alt="Frontend, mobile, database and tools" />
+### Education
 
-## Education
-
-**Royal University of Phnom Penh** · BSc Computer Science · 2023 – 2027 · GPA 3.70 / 4.00
+**Royal University of Phnom Penh**<br>
+BSc Computer Science · 2023 – 2027 · GPA 3.70 / 4.00
 
 </div>
