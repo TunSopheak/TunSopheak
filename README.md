@@ -8,6 +8,7 @@
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0076B2?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjMDA3NmIyIiBkPSJNMTE2IDNIMTJhOC45MSA4LjkxIDAgMDAtOSA4Ljh2MTA0LjQyYTguOTEgOC45MSAwIDAwOSA4Ljc4aDEwNGE4LjkzIDguOTMgMCAwMDktOC44MVYxMS43N0E4LjkzIDguOTMgMCAwMDExNiAzeiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0yMS4wNiA0OC43M2gxOC4xMVYxMDdIMjEuMDZ6bTkuMDYtMjlhMTAuNSAxMC41IDAgMTEtMTAuNSAxMC40OSAxMC41IDEwLjUgMCAwMTEwLjUtMTAuNDlNNTAuNTMgNDguNzNoMTcuMzZ2OGguMjRjMi40Mi00LjU4IDguMzItOS40MSAxNy4xMy05LjQxQzEwMy42IDQ3LjI4IDEwNyA1OS4zNSAxMDcgNzV2MzJIODguODlWNzguNjVjMC02Ljc1LS4xMi0xNS40NC05LjQxLTE1LjQ0cy0xMC44NyA3LjM2LTEwLjg3IDE1VjEwN0g1MC41M3oiLz48L3N2Zz4%3D)](https://www.linkedin.com/in/tun-sopheak/)
 [![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:sopheaktun.tsp@gmail.com)
 [![Telegram](https://img.shields.io/badge/Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/TUN_SOPHEAK)
+[![Sponsor](https://img.shields.io/badge/Sponsor-2EA44F?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/TunSopheak)
 
 <br>
 
@@ -79,5 +80,21 @@
 
 **Royal University of Phnom Penh**<br>
 BSc Computer Science · 2023 – 2027 · GPA 3.70 / 4.00
+
+### Sponsors
+
+Thank you for supporting my open source work.
+
+<!-- sponsors:start -->
+No sponsors yet. [Be the first one](https://github.com/sponsors/TunSopheak).
+<!-- sponsors:end -->
+
+### Welcome, New Followers
+
+សូមស្វាគមន៍! Thanks for stopping by.
+
+<!-- followers:start -->
+Follow me and say hi!
+<!-- followers:end -->
 
 </div>

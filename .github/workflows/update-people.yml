@@ -1,0 +1,36 @@
+name: Update sponsors and followers
+
+on:
+  schedule:
+    - cron: "17 23 * * *" # 06:17 in Phnom Penh
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/update_people.py
+      - .github/workflows/update-people.yml
+
+permissions:
+  contents: write
+
+concurrency: update-people
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Update README
+        run: python3 scripts/update_people.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Commit if something changed
+        run: |
+          git diff --quiet README.md && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "Update sponsors and followers"
+          git push
