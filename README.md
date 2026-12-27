@@ -91,7 +91,7 @@ No sponsors yet. [Be the first one](https://github.com/sponsors/TunSopheak).
 
 ### Welcome, New Followers
 
-សូមស្វាគមន៍! Thanks for stopping by.
+Welcome! Thanks for stopping by.
 
 <!-- followers:start -->
 <table>
