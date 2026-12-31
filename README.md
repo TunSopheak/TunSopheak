@@ -97,10 +97,6 @@ Welcome! Thanks for stopping by.
 <table>
   <tr>
     <td align="center" width="104">
-      <a href="https://github.com/NHTanvir"><img src="https://avatars.githubusercontent.com/u/36070006?s=120&amp;u=1c0388c06a0277edd455afc91694985bf7518565&amp;v=4" width="44" height="44" alt="Naymul Hasan Tanvir" /></a><br>
-      <sub><a href="https://github.com/NHTanvir"><b>Naymul Hasan Tanvir</b></a></sub>
-    </td>
-    <td align="center" width="104">
       <a href="https://github.com/mohamedelmougy"><img src="https://avatars.githubusercontent.com/u/160643822?s=120&amp;u=3f52530d701eb4cf0703bac9a87a01843da21c95&amp;v=4" width="44" height="44" alt="Mohamed Elmougy" /></a><br>
       <sub><a href="https://github.com/mohamedelmougy"><b>Mohamed Elmougy</b></a></sub>
     </td>
@@ -119,6 +115,10 @@ Welcome! Thanks for stopping by.
     <td align="center" width="104">
       <a href="https://github.com/DuonKimAy"><img src="https://avatars.githubusercontent.com/u/141947217?s=120&amp;u=c023ea57de743149608c143f7393cc55c57dff7f&amp;v=4" width="44" height="44" alt="DuonKimAy" /></a><br>
       <sub><a href="https://github.com/DuonKimAy"><b>DuonKimAy</b></a></sub>
+    </td>
+    <td align="center" width="104">
+      <a href="https://github.com/huanchain"><img src="https://avatars.githubusercontent.com/u/13021427?s=120&amp;u=9283c6a2a2681635731e3fc6c3633e4be6b4279c&amp;v=4" width="44" height="44" alt="Huan Capital" /></a><br>
+      <sub><a href="https://github.com/huanchain"><b>Huan Capital</b></a></sub>
     </td>
   </tr>
 </table>
